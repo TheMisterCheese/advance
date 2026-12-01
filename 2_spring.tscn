@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dsmq8m46i7chj"]
+
+[ext_resource type="PackedScene" uid="uid://cw6u3h5i5oskj" path="res://2spring.glb" id="1_efvk8"]
+
+[node name="2spring" unique_id=1894181918 instance=ExtResource("1_efvk8")]
+
+[node name="BézierCircle" parent="." index="0" unique_id=23826161]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)

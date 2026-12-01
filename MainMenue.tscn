@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://cnv55emri2w71"]
+
+[ext_resource type="Script" uid="uid://4y81vifqw7qg" path="res://node_3d.gd" id="1_13whj"]
+[ext_resource type="Texture2D" uid="uid://b6rbolrnddkmj" path="res://ui/Nomal/P.png" id="2_cw4yn"]
+[ext_resource type="PackedScene" uid="uid://42gm82qvvrqy" path="res://3dmodel.tscn" id="2_x2n5p"]
+[ext_resource type="Texture2D" uid="uid://cst1akd3cjyve" path="res://ui/Nomal/L.png" id="3_05tgr"]
+[ext_resource type="Texture2D" uid="uid://c7g7nftpn325r" path="res://ui/Nomal/A.png" id="4_x2n5p"]
+[ext_resource type="Texture2D" uid="uid://combjb5fhohcl" path="res://ui/Nomal/Y.png" id="5_acwmj"]
+[ext_resource type="PackedScene" uid="uid://7dpsd0obsxat" path="res://fadetransition.tscn" id="6_05tgr"]
+[ext_resource type="Texture2D" uid="uid://bvqr7fmgb2ivt" path="res://ui/Nomal/B.png" id="7_pu0dw"]
+[ext_resource type="Texture2D" uid="uid://d1p533pwyxlc2" path="res://ui/Nomal/o.png" id="8_46iuy"]
+[ext_resource type="Texture2D" uid="uid://bfgyxs2qsem8t" path="res://ui/Nomal/u.png" id="9_vk472"]
+[ext_resource type="Texture2D" uid="uid://14242xmiftnl" path="res://ui/Nomal/c.png" id="10_tv70p"]
+[ext_resource type="Texture2D" uid="uid://b6muaijk3rfnx" path="res://ui/Nomal/n.png" id="11_qdfxj"]
+[ext_resource type="Texture2D" uid="uid://bx0nfn33yr8t7" path="res://ui/Nomal/r.png" id="12_ef8bl"]
+[ext_resource type="Texture2D" uid="uid://c3ox1aunw70bm" path="res://ui/Nomal/s.png" id="13_ra5l6"]
+[ext_resource type="Texture2D" uid="uid://dj1mctmpt6o11" path="res://ui/Nomal/e.png" id="14_0kchu"]
+[ext_resource type="Texture2D" uid="uid://ducnff6wwgenw" path="res://skybox-morning.png" id="16_j1527"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_b1lj4"]
+panorama = ExtResource("16_j1527")
+
+[sub_resource type="Sky" id="Sky_13qdw"]
+sky_material = SubResource("PanoramaSkyMaterial_b1lj4")
+
+[sub_resource type="Environment" id="Environment_xrivr"]
+background_mode = 2
+sky = SubResource("Sky_13qdw")
+ambient_light_source = 3
+ambient_light_color = Color(1, 0.89635247, 0.5621582, 1)
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.4
+glow_strength = 0.39
+glow_bloom = 0.5
+
+[node name="Node3D" type="Node3D" unique_id=2046398459]
+script = ExtResource("1_13whj")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1252945277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.151117, 12.228637)
+
+[node name="T-Pose" parent="." unique_id=444817847 instance=ExtResource("2_x2n5p")]
+transform = Transform3D(0.9284643, 0, -0.37142164, 0, 1, 0, 0.37142164, 0, 0.9284643, 0, 0, 0)
+
+[node name="Control" type="Control" parent="." unique_id=1592354582]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="Button2" type="Button" parent="Control" unique_id=159608702]
+layout_mode = 0
+offset_top = 600.0
+offset_right = 128.0
+offset_bottom = 649.0
+text = "Quit
+"
+
+[node name="TextureButton" type="TextureButton" parent="Control" unique_id=1366633620]
+layout_mode = 0
+offset_top = 456.0
+offset_right = 99.0
+offset_bottom = 553.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.705, 0.705)
+texture_normal = ExtResource("2_cw4yn")
+
+[node name="TextureButton2" type="TextureButton" parent="Control" unique_id=1265968061]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 456.0
+offset_right = 170.0
+offset_bottom = 553.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.705, 0.705)
+texture_normal = ExtResource("3_05tgr")
+
+[node name="TextureButton3" type="TextureButton" parent="Control" unique_id=424609970]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 456.0
+offset_right = 255.0
+offset_bottom = 553.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.705, 0.705)
+texture_normal = ExtResource("4_x2n5p")
+
+[node name="TextureButton4" type="TextureButton" parent="Control" unique_id=307884040]
+layout_mode = 0
+offset_left = 216.0
+offset_top = 456.0
+offset_right = 324.0
+offset_bottom = 553.0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.705, 0.705)
+texture_normal = ExtResource("5_acwmj")
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1334796512]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 64.0
+offset_right = 394.0
+offset_bottom = 126.0
+texture = ExtResource("7_pu0dw")
+
+[node name="TextureRect2" type="TextureRect" parent="Control" unique_id=159303140]
+layout_mode = 0
+offset_left = 392.0
+offset_top = 64.0
+offset_right = 462.0
+offset_bottom = 126.0
+texture = ExtResource("8_46iuy")
+
+[node name="TextureRect3" type="TextureRect" parent="Control" unique_id=1594006569]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 64.0
+offset_right = 538.0
+offset_bottom = 126.0
+texture = ExtResource("9_vk472")
+
+[node name="TextureRect4" type="TextureRect" parent="Control" unique_id=1711295694]
+layout_mode = 0
+offset_left = 608.0
+offset_top = 64.0
+offset_right = 679.0
+offset_bottom = 126.0
+texture = ExtResource("10_tv70p")
+
+[node name="TextureRect5" type="TextureRect" parent="Control" unique_id=1294902005]
+layout_mode = 0
+offset_left = 536.0
+offset_top = 64.0
+offset_right = 611.0
+offset_bottom = 126.0
+texture = ExtResource("11_qdfxj")
+
+[node name="TextureRect6" type="TextureRect" parent="Control" unique_id=742164364]
+layout_mode = 0
+offset_left = 753.0
+offset_top = 64.0
+offset_right = 827.0
+offset_bottom = 126.0
+texture = ExtResource("12_ef8bl")
+
+[node name="TextureRect7" type="TextureRect" parent="Control" unique_id=947722197]
+layout_mode = 0
+offset_left = 827.0
+offset_top = 64.0
+offset_right = 896.0
+offset_bottom = 126.0
+texture = ExtResource("13_ra5l6")
+
+[node name="TextureRect8" type="TextureRect" parent="Control" unique_id=1653475083]
+layout_mode = 0
+offset_left = 679.0
+offset_top = 64.0
+offset_right = 753.0
+offset_bottom = 126.0
+texture = ExtResource("14_0kchu")
+
+[node name="ColorRect" parent="." unique_id=1900163744 instance=ExtResource("6_05tgr")]
+visible = false
+offset_left = -48.0
+offset_top = -40.0
+offset_right = 1216.0
+offset_bottom = 688.0
+mouse_filter = 2
+
+[node name="Fadetimer" type="Timer" parent="ColorRect" unique_id=643054816]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1148471434]
+environment = SubResource("Environment_xrivr")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=583684277]
+transform = Transform3D(0.2262235, -0.6957409, 0.6817388, 0.54880863, 0.6692627, 0.5008956, -0.8047558, 0.26082987, 0.5332315, 20.641012, 8.522447, 34.857777)
+sky_mode = 1
+
+[connection signal="pressed" from="Control/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Control/TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="Control/TextureButton2" to="." method="_on_texture_button_2_pressed"]
+[connection signal="pressed" from="Control/TextureButton3" to="." method="_on_texture_button_3_pressed"]
+[connection signal="pressed" from="Control/TextureButton4" to="." method="_on_texture_button_4_pressed"]
+[connection signal="timeout" from="ColorRect/Fadetimer" to="." method="_on_fadetimer_timeout"]

@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://b7jij32kbr23e"]
+
+[ext_resource type="Script" uid="uid://ctdnifeexnipk" path="res://character_body_3d.gd" id="1_iwpo4"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_c7tqt"]
+[ext_resource type="AudioStream" uid="uid://1b0getul6og1" path="res://footstep_concrete_002.ogg" id="2_jvo56"]
+[ext_resource type="PackedScene" uid="uid://42gm82qvvrqy" path="res://3dmodel.tscn" id="2_u3olo"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_c7tqt"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_nl27k"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="4_obynr"]
+[ext_resource type="AudioStream" uid="uid://dag4fr4ak8vp6" path="res://jump (1).wav" id="6_obynr"]
+[ext_resource type="Script" uid="uid://ccmiitq0sdh7j" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_noise_emitter_3d.gd" id="8_ew7rt"]
+[ext_resource type="Script" uid="uid://cuffvge5ad4aa" path="res://addons/phantom_camera/scripts/resources/phantom_camera_noise_3d.gd" id="9_u3olo"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_m5jtx"]
+radius = 1.2070313
+height = 8.119324
+
+[sub_resource type="Resource" id="Resource_c7tqt"]
+script = ExtResource("3_c7tqt")
+
+[sub_resource type="Resource" id="Resource_xrivr"]
+script = ExtResource("4_nl27k")
+metadata/_custom_type_script = "uid://b8hhnqsugykly"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xrivr"]
+radius = 14.821231
+
+[sub_resource type="Resource" id="Resource_13qdw"]
+script = ExtResource("9_u3olo")
+amplitude = 0.15
+frequency = 14.0
+noise_seed = 872
+positional_noise = true
+rotational_multiplier_x = 0.5
+rotational_multiplier_y = 0.5
+rotational_multiplier_z = 0.5
+positional_multiplier_x = 0.5
+positional_multiplier_y = 0.5
+positional_multiplier_z = 0.5
+metadata/_custom_type_script = "uid://cuffvge5ad4aa"
+
+[node name="Node3D" type="Node3D" unique_id=1139857174]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1860457696 groups=["Player"]]
+floor_stop_on_slope = false
+floor_snap_length = 0.5
+script = ExtResource("1_iwpo4")
+
+[node name="T-Pose" parent="CharacterBody3D" unique_id=444817847 instance=ExtResource("2_u3olo")]
+unique_name_in_owner = true
+
+[node name="Runfx" type="AudioStreamPlayer3D" parent="CharacterBody3D" unique_id=246149692]
+stream = ExtResource("2_jvo56")
+
+[node name="JumpPadTimer" type="Timer" parent="CharacterBody3D" unique_id=1331124330]
+wait_time = 0.559
+one_shot = true
+
+[node name="Marker3D" type="Marker3D" parent="CharacterBody3D" unique_id=1923311124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6714382, -10.001375)
+
+[node name="JumpBufferTimer" type="Timer" parent="CharacterBody3D" unique_id=1014456494]
+wait_time = 0.392
+one_shot = true
+
+[node name="DashCoolDown" type="Timer" parent="CharacterBody3D" unique_id=1250292954]
+wait_time = 3.0
+autostart = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1521865154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2727356, 0.40960658)
+shape = SubResource("CapsuleShape3D_m5jtx")
+
+[node name="PhantomCamera3D" type="Node3D" parent="CharacterBody3D" unique_id=2048410688 node_paths=PackedStringArray("follow_target")]
+transform = Transform3D(0.9999333, 0, 0, 0, 0.9077725, 0.41944855, 0, -0.41944978, 0.90776986, 0, 10.228397, 7.6253304)
+script = ExtResource("2_c7tqt")
+priority = 1
+follow_mode = 6
+follow_target = NodePath("..")
+tween_resource = SubResource("Resource_c7tqt")
+camera_3d_resource = SubResource("Resource_xrivr")
+follow_offset = Vector3(0, 6.705, 0)
+follow_distance = 8.4
+vertical_rotation_offset = 0.43284165449459394
+spring_length = 8.4
+noise_emitter_layer = 1
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+align_rotation_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=2040081094]
+physics_interpolation_mode = 2
+transform = Transform3D(0.9999333, 0, 0, 0, 0.9077725, 0.41944855, 0, -0.41944978, 0.90776986, 0, 10.228397, 7.6253304)
+top_level = true
+
+[node name="PhantomCameraHost" type="Node" parent="CharacterBody3D/Camera3D" unique_id=1549340438]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("4_obynr")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="Detector" type="Area3D" parent="CharacterBody3D" unique_id=1153929120]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D/Detector" unique_id=1918142599]
+shape = SubResource("SphereShape3D_xrivr")
+
+[node name="JumpAU" type="AudioStreamPlayer3D" parent="CharacterBody3D" unique_id=41152093]
+stream = ExtResource("6_obynr")
+
+[node name="Runfxtim" type="Timer" parent="CharacterBody3D" unique_id=2090358019]
+wait_time = 0.16
+one_shot = true
+
+[node name="PhantomCameraNoiseEmitter3D" type="Node3D" parent="CharacterBody3D" unique_id=2055012375]
+script = ExtResource("8_ew7rt")
+noise = SubResource("Resource_13qdw")
+duration = 0.5
+metadata/_custom_type_script = "uid://ccmiitq0sdh7j"
+
+[connection signal="timeout" from="CharacterBody3D/JumpPadTimer" to="CharacterBody3D" method="_on_jump_pad_timer_timeout"]
+[connection signal="timeout" from="CharacterBody3D/DashCoolDown" to="CharacterBody3D" method="_on_dash_cool_down_timeout"]
+[connection signal="area_entered" from="CharacterBody3D/Detector" to="CharacterBody3D" method="_on_area_3d_area_entered"]
+[connection signal="body_entered" from="CharacterBody3D/Detector" to="CharacterBody3D" method="_on_area_3d_body_entered"]
+[connection signal="timeout" from="CharacterBody3D/Runfxtim" to="CharacterBody3D" method="_on_runfxtim_timeout"]

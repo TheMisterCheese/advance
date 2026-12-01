@@ -140,12 +140,10 @@ func _physics_process(delta: float) -> void:
 				$JumpPadTimer.start()
 
 	if is_on_floor():
-		print("changing to locomotion")
 		statemachine.travel("Locomotion")
 		horizontal_speed = Vector2(velocity.x, velocity.z).length()
 		animtree.set("parameters/Locomotion/blend_position", horizontal_speed)
 	else:
-		print("changing to jump locomotion.")
 		statemachine.travel("JumpLoco")
 
 		animtree.set("parameters/JumpLoco/blend_position", velocity.y)
@@ -159,7 +157,6 @@ func _physics_process(delta: float) -> void:
 	animtree.advance(delta * speed_multiplier)
 	
 	
-	print(velocity)
 	move_and_slide()
 	rotateslope(delta)
 
@@ -181,6 +178,7 @@ func get_closest_target():
 		if distance < mindist:
 			mindist = distance
 			closest_target = target
+			print("found1")
 			
 	return closest_target
 
